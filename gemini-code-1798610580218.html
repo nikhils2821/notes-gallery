@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a14">
+<title>AKTU Notes, Questions and PYQs | Nikhil Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a14;--panel:rgba(16,22,38,.72);--panel2:rgba(20,28,48,.92);--text:#f4f7ff;--muted:#a9b6cf;--line:rgba(180,198,238,.16);--blue:#60a5fa;--pink:#f472b6;--shadow:0 24px 70px #0006;--nav:rgba(7,10,20,.78)}
+[data-theme=light]{--bg:#f3f6fc;--panel:rgba(255,255,255,.8);--panel2:rgba(255,255,255,.96);--text:#0f172a;--muted:#475569;--line:rgba(30,48,86,.14);--blue:#2563eb;--pink:#db2777;--shadow:0 20px 60px #1f30581f;--nav:rgba(243,246,252,.85)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.65;overflow-x:hidden;transition:.3s}a{color:inherit;text-decoration:none}button,select,input{font:inherit}.container{width:min(1120px,calc(100% - 40px));margin:auto}h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
+.live-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%;filter:blur(95px);opacity:.38;animation:drift 16s ease-in-out infinite alternate}.blob.one{width:44vw;height:44vw;min-width:300px;min-height:300px;top:-12%;left:-10%;background:radial-gradient(circle,#3b82f6,#60a5fa 50%,transparent 75%)}.blob.two{width:42vw;height:42vw;min-width:300px;min-height:300px;bottom:-14%;right:-8%;background:radial-gradient(circle,#ec4899,#f472b6 50%,transparent 75%);animation-duration:21s}.blob.three{width:32vw;height:32vw;min-width:230px;min-height:230px;top:34%;left:36%;background:radial-gradient(circle,#fff,#dbeafe 45%,transparent 75%);opacity:.17;animation-duration:19s}@keyframes drift{to{transform:translate3d(6vw,7vh,0) scale(1.12) rotate(150deg)}}
+header{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:1.2rem;font-weight:800;letter-spacing:-.05em}.brand span,.gradient{background:linear-gradient(110deg,#fff,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.nav-right{display:flex;align-items:center;gap:12px}.notes-bubble{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #60a5fa66;border-radius:999px;background:linear-gradient(110deg,#2563eb24,#ec489924);color:var(--text);font-size:.73rem;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 5px 22px #60a5fa20;transition:.2s}.notes-bubble:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 26px #60a5fa35}.notes-bubble .bubble-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e20}.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+main{padding:54px 0 70px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:54px;align-items:center}h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.02;letter-spacing:-.06em;margin:15px 0}.roles{font-weight:700;margin:0 0 18px}.intro{padding:23px 25px;border-radius:18px;border:1px solid #ffffff8c;background:linear-gradient(125deg,#fff,#bfdbfe 30%,#fbcfe8 62%,#dbeafe 85%,#fff);background-size:320% 320%;animation:mix 8s ease-in-out infinite;box-shadow:0 18px 45px #60a5fa38,0 8px 25px #f472b629;color:#0f172a}.intro p{margin:0 0 10px;font-size:.91rem;line-height:1.7;color:#1e293b}.intro p:last-child{margin:0}@keyframes mix{50%{background-position:100% 50%}}.motto{display:inline-block;margin-top:15px;padding:8px 13px;border-left:3px solid #2563eb;border-radius:8px;background:#ffffffad;font-size:.82rem;font-weight:800;color:#0f172a}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:10px;border:1px solid var(--line);font-size:.86rem;font-weight:800;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(120deg,var(--blue),var(--pink));border:0;color:#fff;box-shadow:0 10px 28px #60a5fa4d}.secondary{background:var(--panel);color:var(--text)}.social{font:.72rem 'DM Mono';color:var(--muted);letter-spacing:.06em}.visual{justify-self:end;width:min(100%,330px)}.frame{aspect-ratio:4/5;padding:4px;border-radius:23px;background:linear-gradient(135deg,#fff,var(--blue),var(--pink),var(--blue));background-size:300% 300%;animation:mix 7s ease infinite;box-shadow:var(--shadow)}.photo{height:100%;border-radius:19px;overflow:hidden;background:radial-gradient(circle at 25% 20%,#3b82f6,transparent 50%),linear-gradient(145deg,#1d2742,#0d1220);display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover;display:block}.placeholder{text-align:center;color:#e4ebff}.placeholder b{display:block;font:800 4.2rem 'Space Grotesk';letter-spacing:-.06em}.placeholder small{font:.65rem 'DM Mono';color:#b5c3e6}
+
+.selector-card{max-width:760px;margin:0 auto 56px;padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow);scroll-margin-top:90px}
+.selector-head{text-align:center;margin-bottom:20px}.selector-head h2{margin:0 0 6px;font-size:1.45rem}.selector-head p{margin:0;color:var(--muted);font-size:.9rem}
+.selector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;font-weight:700}
+.field select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);outline:none;cursor:pointer}
+.field select:focus{border-color:var(--blue)}
+.selector-error{display:none;color:#fca5a5;font-size:.82rem;margin-bottom:12px;text-align:center}.selector-error.show{display:block}
+.active-batch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border:1px solid #60a5fa66;border-radius:12px;background:var(--panel);font-size:.88rem}
+.active-batch strong{color:var(--blue)}
+.link-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:.78rem;font-weight:700;cursor:pointer}
+.link-btn:hover{border-color:var(--blue)}
+#resourcesSection{display:none;animation:rise .28s ease}
+
+footer{text-align:center;padding:0 20px 24px;color:var(--muted);font:.68rem 'DM Mono';letter-spacing:.04em}
+.modal-backdrop{position:fixed;inset:0;z-index:50;background:#020617b8;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex;animation:fade .2s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+.checkout{width:min(100%,480px);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel2);box-shadow:0 30px 100px #0008;padding:25px;animation:rise .28s ease}@keyframes rise{from{transform:translateY(18px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.checkout-head{display:flex;justify-content:space-between;align-items:center}.checkout-head h2{margin:0;font-size:1.35rem}.resource-tag{font:.68rem 'DM Mono';color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.close{border:1px solid var(--line);background:var(--panel);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer}
+.merchant{margin:18px 0 12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px}.merchant small{display:block;color:var(--muted);font-size:.74rem}.amount{font:700 1.65rem 'Space Grotesk'}
+.checkout-copy{font-size:.84rem;color:var(--muted);margin:0 0 12px}
+.pay-method{padding:14px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--panel)}
+.pay-method strong{display:block;font-size:.88rem}.pay-method span{font-size:.75rem;color:var(--muted)}
+.pay-btn{width:100%;margin-top:8px}
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0 10px;color:var(--muted);font:.7rem 'DM Mono';text-transform:uppercase}.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--line)}
+.notice{padding:12px 13px;border-radius:11px;background:#f59e0b16;border:1px solid #f59e0b40;color:var(--text);font-size:.76rem;line-height:1.55;margin-top:14px}.notice b{color:#fbbf24}
+.error{display:none;color:#fca5a5;font-size:.8rem;margin-top:12px}.error.show{display:block}
+.fine{font-size:.68rem;color:var(--muted);text-align:center;margin:13px 0 0}
+
+.lead{text-align:center;padding:10px 0 34px}.logo{width:108px;height:108px;margin:0 auto 20px;border-radius:50%;background:#fff;color:#1e3a8a;display:grid;place-items:center;font:700 1.4rem 'Space Grotesk';overflow:hidden;box-shadow:var(--shadow)}.logo img{width:100%;height:100%;object-fit:contain;padding:6px}.lead h1{font-size:clamp(2.3rem,6vw,4.4rem);max-width:15ch;margin:0 auto 14px}.sub{font-size:clamp(1.05rem,2.4vw,1.4rem);font-weight:700;margin:0 0 24px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:72px;scroll-margin-top:90px}.item{padding:22px;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;background:var(--panel);font:inherit;color:inherit;text-align:left;cursor:pointer}.item h2{margin:0;font-size:1.5rem}.item p{margin:4px 0 16px;color:var(--muted);font-size:.88rem}.item span{display:block;font-weight:800;font-size:.82rem;color:var(--blue)}.item:hover{border-color:var(--blue)}
+.name{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:0 0 12px}
+
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px}.visual{justify-self:center;order:-1;width:min(68%,290px)}main{padding:38px 0 50px}}
+@media(max-width:700px){.shelf{grid-template-columns:1fr;margin-bottom:48px}}
+@media(max-width:600px){.container{width:calc(100% - 30px)}header nav{height:62px}.notes-bubble{padding:8px 11px;font-size:.65rem;gap:6px}main{padding:26px 0 36px}.hero{gap:23px}.visual{width:min(62%,235px)}h1{font-size:clamp(2.35rem,11vw,3.25rem);overflow-wrap:anywhere}.roles{font-size:.88rem;line-height:1.55}.intro{padding:17px;border-radius:15px}.intro p{font-size:.86rem}.motto{font-size:.76rem}.actions{gap:9px;margin:18px 0}.actions .btn{flex:1;min-width:120px;padding:11px 12px}.social{font-size:.62rem;line-height:1.7}.selector-grid{grid-template-columns:1fr}footer{font-size:.61rem;line-height:1.6;padding-bottom:18px}.modal-backdrop{padding:10px;align-items:flex-end}.checkout{max-height:88dvh;padding:19px}.pay-btn{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="live-bg" aria-hidden="true"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">NIKHIL<span>.</span></a>
+    <div class="nav-right">
+      <a class="notes-bubble" href="#batchSelector"><span class="bubble-dot"></span>Study material</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">☼</button>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="container">
+    <section class="lead">
+      <div class="logo"><img src="aktu-logo.png" alt="AKTU logo" onerror="this.replaceWith(document.createTextNode('AKTU'))"></div>
+      <h1>Study platform for <span class="gradient">all batches.</span></h1>
+      <p class="sub">Notes, questions and PYQs</p>
+      <a class="btn primary" href="#batchSelector">Study material dekho</a>
+    </section>
+
+    <section class="selector-card" id="batchSelector" aria-label="Select course, branch and year">
+      <div class="selector-head">
+        <h2>Pehle apni details fill karein</h2>
+        <p>Course, Branch aur Year select karne ke baad hi Notes, Questions aur PYQs ke options khulenge.</p>
+      </div>
+      <form id="batchForm">
+        <div class="selector-grid">
+          <div class="field">
+            <label for="courseSelect">1. Course</label>
+            <select id="courseSelect" required>
+              <option value="">Select Course</option>
+              <option value="B.Tech">B.Tech</option>
+              <option value="M.Tech">M.Tech</option>
+              <option value="B.Pharm">B.Pharm</option>
+              <option value="MBA">MBA</option>
+              <option value="MCA">MCA</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="branchSelect">2. Branch</label>
+            <select id="branchSelect" required>
+              <option value="">Select Branch</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="yearSelect">3. Year</label>
+            <select id="yearSelect" required>
+              <option value="">Select Year</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+          </div>
+        </div>
+        <div class="selector-error" id="batchError" role="alert"></div>
+        <button type="submit" class="btn primary" style="width:100%">Continue to Notes Options →</button>
+      </form>
+    </section>
+
+    <div id="resourcesSection">
+      <div class="active-batch">
+        <span>Batch: <strong id="batchSummary">-</strong></span>
+        <button type="button" class="link-btn" id="editBatchBtn">Change Course / Branch / Year</button>
+      </div>
+      <section class="shelf" id="resources" aria-label="Study material">
+        <button type="button" class="item" data-key="notes"><h2>Notes</h2><p>Subject-wise study notes</p><span>₹29 mein lo</span></button>
+        <button type="button" class="item" data-key="quantum pdf"><h2>Quantum pdf</h2><p>Practice aur important questions</p><span>₹29 mein lo</span></button>
+        <button type="button" class="item" data-key="pyqs"><h2>PYQs</h2><p>Previous year question papers</p><span>₹29 mein lo</span></button>
+      </section>
+    </div>
+
+    <section class="hero">
+      <div>
+        <h2 class="name">I'm <span class="gradient">Nikhil Sharma.</span></h2>
+        <p class="roles">Computer Science Engineering Student, Aspiring Software Developer</p>
+        <div class="intro">
+          <p>I'm a B.Tech CSE student at <strong>SRMS College of Engineering &amp; Technology</strong>, exploring software development and building projects that turn ideas into useful experiences.</p>
+          <p>I enjoy learning by building, solving problems, and improving a little with every project. Currently focused on strengthening my development fundamentals and growing as an engineer.</p>
+          <div class="motto">Learning. Building. Improving. 🚀</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/nikhils2821" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="social">BAREILLY, INDIA &nbsp;·&nbsp; OPEN TO LEARNING &amp; COLLABORATION</div>
+      </div>
+      <div class="visual">
+        <div class="frame">
+          <div class="photo">
+            <img src="profile.jpg" alt="Nikhil Sharma" onerror="this.remove();document.getElementById('photoFallback').style.display='block'">
+            <div class="placeholder" id="photoFallback" style="display:none"><b>NS</b><small>ADD YOUR PHOTO AS profile.jpg</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Nikhil Sharma · Built with curiosity &amp; code<br>Student-run platform. Not an official AKTU website.</footer>
+
+<div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="checkout">
+    <div class="checkout-head">
+      <div>
+        <div class="resource-tag">Secure checkout</div>
+        <h2 id="checkoutTitle">Complete your payment</h2>
+      </div>
+      <button class="close" id="closeCheckout" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="merchant">
+      <div>
+        <strong id="merchantTitle">AKTU Notes</strong>
+        <small id="merchantBatch">One-time access contribution</small>
+      </div>
+      <div class="amount">₹29</div>
+    </div>
+
+    <div class="pay-method">
+      <strong>Instant Payment Gateway (Cashfree)</strong>
+      <span>UPI, Cards, Netbanking &amp; Wallets</span>
+      <a class="btn primary pay-btn" id="cashfreePayBtn" href="https://payments.cashfree.com/links?code=lbhu2lueaem0_4SkD" target="_blank" rel="noopener noreferrer">Pay ₹29 on Cashfree ↗</a>
+    </div>
+
+    <div class="divider">Or Manual UPI</div>
+
+    <p class="checkout-copy">Agar aap Paytm QR se pay karte hain toh UPI ID copy karke payment complete karein.</p>
+    <div class="pay-method" style="text-align:center">
+      <img src="paytm-qr.png" alt="Paytm UPI QR code" style="display:block;width:min(100%,240px);margin:0 auto 12px;border-radius:12px;background:#fff;padding:8px" onerror="this.style.display='none'">
+      <strong>Paytm UPI</strong>
+      <span>UPI ID: nikhilsharma2821@ptyes</span>
+      <button type="button" class="btn secondary" id="copyUpi" style="margin-top:10px">Copy UPI ID</button>
+    </div>
+
+    <div class="error" id="paymentError" role="alert"></div>
+    <div class="notice"><b>Important:</b> Payment ke baad verification hone par access diya jayega. Pending transaction mein dobara payment na karein.</div>
+    <p class="fine">🔒 Never enter your UPI PIN, OTP, card details or banking password on this website.</p>
+  </div>
+</div>
+
+<script>
+const CASHFREE_LINK = 'https://payments.cashfree.com/links?code=lbhu2lueaem0_4SkD';
+const UPI_ID = 'nikhilsharma2821@ptyes';
+
+const BRANCHES_BY_COURSE = {
+  'B.Tech': ['CSE', 'IT', 'ECE', 'EE', 'ME', 'CE', 'AI & ML', 'Other'],
+  'M.Tech': ['CSE', 'ECE', 'EE', 'ME', 'Other'],
+  'B.Pharm': ['Pharmacy'],
+  'MBA': ['Finance', 'Marketing', 'HR', 'Other'],
+  'MCA': ['Computer Applications']
+};
+
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('nikhil-theme');
+if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('nikhil-theme', root.dataset.theme);
+});
+document.getElementById('year').textContent = String(new Date().getFullYear());
+
+const courseSelect = document.getElementById('courseSelect');
+const branchSelect = document.getElementById('branchSelect');
+const yearSelect = document.getElementById('yearSelect');
+const batchForm = document.getElementById('batchForm');
+const batchSelector = document.getElementById('batchSelector');
+const batchError = document.getElementById('batchError');
+const resourcesSection = document.getElementById('resourcesSection');
+const batchSummary = document.getElementById('batchSummary');
+const editBatchBtn = document.getElementById('editBatchBtn');
+
+let currentBatch = { course: '', branch: '', year: '' };
+
+function syncBranches(selectedBranch = '') {
+  const course = courseSelect.value;
+  const list = BRANCHES_BY_COURSE[course] || [...new Set(Object.values(BRANCHES_BY_COURSE).flat())];
+  branchSelect.innerHTML = '<option value="">Select Branch</option>' +
+    list.map((b) => `<option value="${b}">${b}</option>`).join('');
+  if (selectedBranch && list.includes(selectedBranch)) branchSelect.value = selectedBranch;
+}
+syncBranches();
+
+[courseSelect, branchSelect, yearSelect].forEach((el) => {
+  el.addEventListener('change', () => {
+    if (el === courseSelect) syncBranches();
+    batchError.classList.remove('show');
+    resourcesSection.style.display = 'none';
+  });
+});
+
+batchForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const course = courseSelect.value;
+  const branch = branchSelect.value;
+  const year = yearSelect.value;
+  if (!course || !branch || !year) {
+    batchError.textContent = 'Please select Course, Branch, and Year first.';
+    batchError.classList.add('show');
+    return;
+  }
+  currentBatch = { course, branch, year };
+  batchSummary.textContent = `${course} · ${branch} · ${year}`;
+  batchSelector.style.display = 'none';
+  resourcesSection.style.display = 'block';
+  resourcesSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+editBatchBtn.addEventListener('click', () => {
+  resourcesSection.style.display = 'none';
+  batchSelector.style.display = 'block';
+  batchSelector.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+const modal = document.getElementById('checkoutModal');
+const closeBtn = document.getElementById('closeCheckout');
+const errorBox = document.getElementById('paymentError');
+const merchantTitle = document.getElementById('merchantTitle');
+const merchantBatch = document.getElementById('merchantBatch');
+const cashfreePayBtn = document.getElementById('cashfreePayBtn');
+const copyUpiBtn = document.getElementById('copyUpi');
+let lastFocused = null;
+let copyTimer = null;
+
+function openCheckout() {
+  lastFocused = document.activeElement;
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  errorBox.classList.remove('show');
+  closeBtn.focus();
+}
+function closeCheckout() {
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+}
+closeBtn.addEventListener('click', closeCheckout);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeCheckout(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('show')) closeCheckout(); });
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.classList.add('show');
+}
+
+copyUpiBtn.addEventListener('click', async () => {
+  errorBox.classList.remove('show');
+  try {
+    await navigator.clipboard.writeText(UPI_ID);
+    copyUpiBtn.textContent = 'Copied ✓';
+  } catch (_) {
+    showError(`UPI ID: ${UPI_ID}`);
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { copyUpiBtn.textContent = 'Copy UPI ID'; }, 2000);
+});
+
+let product = 'Notes';
+document.querySelectorAll('.item').forEach((b) => {
+  b.addEventListener('click', () => {
+    if (!currentBatch.course || !currentBatch.branch || !currentBatch.year) {
+      editBatchBtn.click();
+      return;
+    }
+    product = b.querySelector('h2').textContent;
+    merchantTitle.textContent = `AKTU ${product}`;
+    merchantBatch.textContent = `${currentBatch.course} · ${currentBatch.branch} · ${currentBatch.year}`;
+    cashfreePayBtn.href = CASHFREE_LINK;
+    cashfreePayBtn.textContent = `Pay ₹29 for ${product} on Cashfree ↗`;
+    openCheckout();
+  });
+});
+</script>
+</body>
+</html>
